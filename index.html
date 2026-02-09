@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yellow Case File 💛</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <header class="top-bar">
+        <div class="game-title">
+          <span class="badge">Case File</span>
+          <h1>The Yellow Beach Mystery</h1>
+        </div>
+        <div class="inventory-panel">
+          <h2>Clues</h2>
+          <ul id="inventory-list"></ul>
+          <button
+            id="audio-toggle"
+            class="ghost-button audio-toggle"
+            type="button"
+          >
+            Sound: <span id="audio-toggle-status">On</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="scene-container">
+        <!-- Scene 1: Beach Crime Scene -->
+        <section id="scene-beach" class="scene active">
+          <div class="scene-bg beach-gradient"></div>
+          <div class="scene-content">
+            <h2>Crime Scene: Golden Beach</h2>
+            <p class="scene-intro">
+              A heart lies broken on the sand. Stars, the ocean, and old bones
+              are all suspects. Who really stole it?
+            </p>
+
+            <div class="click-area-wrapper">
+              <div class="crime-layout">
+                <div
+                  id="click-body"
+                  class="click-target body-outline"
+                  data-label="Broken Heart"
+                >
+                  <span>Body</span>
+                </div>
+                <div
+                  id="click-stars"
+                  class="click-target stars-sky"
+                  data-label="Star Code"
+                >
+                  <span>Stars</span>
+                </div>
+                <div class="ocean-strip"></div>
+              </div>
+
+              <div id="beach-log" class="log-panel"></div>
+            </div>
+
+            <button id="to-mansion" class="primary-button" disabled>
+              Continue to the Beach Mansion
+            </button>
+          </div>
+        </section>
+
+        <!-- Scene 2: Mansion Room -->
+        <section id="scene-mansion" class="scene">
+          <div class="scene-bg mansion-gradient"></div>
+          <div class="scene-content">
+            <h2>The Beach Mansion Study</h2>
+            <p class="scene-intro">
+              A quiet room, a lonely desk, and a locked drawer that remembers
+              what the stars once whispered.
+            </p>
+
+            <div class="desk-area">
+              <div class="desk-top">
+                <div class="desk-item sticky-note">
+                  “The sky never forgets the numbers it glowed for you.”
+                </div>
+                <button id="open-drawer" class="secondary-button">
+                  Try to open drawer
+                </button>
+              </div>
+              <div id="drawer-log" class="log-panel"></div>
+            </div>
+
+            <button id="to-board" class="primary-button" disabled>
+              Inspect the Evidence Board
+            </button>
+          </div>
+        </section>
+
+        <!-- Scene 3: Clue Board -->
+        <section id="scene-board" class="scene">
+          <div class="scene-bg board-gradient"></div>
+          <div class="scene-content">
+            <h2>Evidence Board</h2>
+            <p class="scene-intro">
+              Drag each piece of evidence to the suspect it belongs to. When the
+              board is complete, accuse the true thief of your heart.
+            </p>
+
+            <div class="board-layout">
+              <div class="evidence-column">
+                <h3>Evidence</h3>
+                <div id="evidence-pool" class="evidence-pool">
+                  <div
+                    class="evidence-card"
+                    draggable="true"
+                    data-id="shine"
+                    data-correct="stars"
+                  >
+                    Shine for you
+                  </div>
+                  <div
+                    class="evidence-card"
+                    draggable="true"
+                    data-id="swam"
+                    data-correct="ocean"
+                  >
+                    Swam across for you
+                  </div>
+                  <div
+                    class="evidence-card"
+                    draggable="true"
+                    data-id="bones"
+                    data-correct="bones"
+                  >
+                    Bones humming your name
+                  </div>
+                </div>
+              </div>
+
+              <div class="suspects-column">
+                <h3>Suspects</h3>
+                <div class="suspect-row">
+                  <div
+                    class="suspect-drop"
+                    data-suspect="stars"
+                    data-label="Stars in the sky"
+                  >
+                    <span class="suspect-name">Stars</span>
+                  </div>
+                  <div
+                    class="suspect-drop"
+                    data-suspect="ocean"
+                    data-label="The ocean tide"
+                  >
+                    <span class="suspect-name">Ocean</span>
+                  </div>
+                  <div
+                    class="suspect-drop"
+                    data-suspect="bones"
+                    data-label="Old bones & lyrics"
+                  >
+                    <span class="suspect-name">Bones</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="board-log" class="log-panel"></div>
+
+            <div id="accuse-section" class="accuse-section hidden">
+              <p>
+                The clues line up. Who truly stole the heart from this golden
+                beach?
+              </p>
+              <div class="accuse-buttons">
+                <button class="ghost-button accuse-btn" data-accuse="stars">
+                  Accuse Stars
+                </button>
+                <button class="ghost-button accuse-btn" data-accuse="ocean">
+                  Accuse Ocean
+                </button>
+                <button class="ghost-button accuse-btn" data-accuse="bones">
+                  Accuse Bones
+                </button>
+                <button class="primary-button accuse-btn" data-accuse="you">
+                  It was you all along
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 4: Ending -->
+        <section id="scene-ending" class="scene">
+          <div class="scene-bg ending-gradient"></div>
+          <div class="scene-content ending-content">
+            <h2>The True Confession</h2>
+            <p class="ending-text-main">
+              “It was you all along… because somewhere between the stars, the
+              ocean, and every bone-deep lyric, I fell for you.”
+            </p>
+            <p class="ending-text-sub" id="ending-custom-message">
+              This is where you can write a short personal note just for her.
+              Edit the text in `index.html` to make it perfectly yours.
+            </p>
+
+            <div class="collage-frame">
+              <!-- Replace the image below with your own collage file (e.g. collage.jpg in the same folder) -->
+              <img
+                id="collage-image"
+                src="https://images.pexels.com/photos/2147487/pexels-photo-2147487.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Your memories together"
+              />
+            </div>
+
+            <div class="ending-controls">
+              <button id="replay-button" class="secondary-button">
+                Replay the case
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Audio (drop your own files in the folder and update src paths if you want) -->
+    <audio id="sfx-clue" src="" preload="auto"></audio>
+    <audio id="sfx-correct" src="" preload="auto"></audio>
+    <audio id="song-yellow" src="" preload="auto"></audio>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <p id="modal-text"></p>
+        <button id="modal-close" class="primary-button">Close</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
