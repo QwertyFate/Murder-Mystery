@@ -1,239 +1,296 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yellow Case File 💛</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div id="game-root">
-      <header class="top-bar">
-        <div class="game-title">
-          <span class="badge">Case File</span>
-          <h1>The Yellow Beach Mystery</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Case of Us: Justin & Mara</title>
+  <meta name="theme-color" content="#2d1f3d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="sound/bgsound.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+    <span class="music-icon">🎵</span>
+    <span class="music-text">Play Music</span>
+  </button>
+
+  <div class="mystery-bg" aria-hidden="true"></div>
+  <div class="case-file-tab">CASE FILE #0112</div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="classified-stamp">CONFIDENTIAL</div>
+      <p class="eyebrow">Evidence Collected Since</p>
+      <h1 class="title">The Case of <span class="highlight">Us</span></h1>
+      <div class="names">
+        <span class="name">Justin</span>
+        <span class="ampersand">&</span>
+        <span class="name">Mara</span>
+      </div>
+      <div class="counter-box">
+        <div class="counter-item">
+          <span class="number" id="days">0</span>
+          <span class="label">Days</span>
         </div>
-        <div class="inventory-panel">
-          <h2>Clues</h2>
-          <ul id="inventory-list"></ul>
-          <button
-            id="audio-toggle"
-            class="ghost-button audio-toggle"
-            type="button"
-          >
-            Sound: <span id="audio-toggle-status">On</span>
-          </button>
+        <div class="counter-item">
+          <span class="number" id="hours">00</span>
+          <span class="label">Hours</span>
         </div>
-      </header>
-
-      <main id="scene-container">
-        <!-- Scene 1: Beach Crime Scene -->
-        <section id="scene-beach" class="scene active">
-          <div class="scene-bg beach-gradient"></div>
-          <div class="scene-content">
-            <h2>Crime Scene: Golden Beach</h2>
-            <p class="scene-intro">
-              A heart lies broken on the sand. Stars, the ocean, and old bones
-              are all suspects. Who really stole it?
-            </p>
-
-            <div class="click-area-wrapper">
-              <div class="crime-layout">
-                <div
-                  id="click-body"
-                  class="click-target body-outline"
-                  data-label="Broken Heart"
-                >
-                  <span>Body</span>
-                </div>
-                <div
-                  id="click-stars"
-                  class="click-target stars-sky"
-                  data-label="Star Code"
-                >
-                  <span>Stars</span>
-                </div>
-                <div class="ocean-strip"></div>
-              </div>
-
-              <div id="beach-log" class="log-panel"></div>
-            </div>
-
-            <button id="to-mansion" class="primary-button" disabled>
-              Continue to the Beach Mansion
-            </button>
-          </div>
-        </section>
-
-        <!-- Scene 2: Mansion Room -->
-        <section id="scene-mansion" class="scene">
-          <div class="scene-bg mansion-gradient"></div>
-          <div class="scene-content">
-            <h2>The Beach Mansion Study</h2>
-            <p class="scene-intro">
-              A quiet room, a lonely desk, and a locked drawer that remembers
-              what the stars once whispered.
-            </p>
-
-            <div class="desk-area">
-              <div class="desk-top">
-                <div class="desk-item sticky-note">
-                  “The sky never forgets the numbers it glowed for you.”
-                </div>
-                <button id="open-drawer" class="secondary-button">
-                  Try to open drawer
-                </button>
-              </div>
-              <div id="drawer-log" class="log-panel"></div>
-            </div>
-
-            <button id="to-board" class="primary-button" disabled>
-              Inspect the Evidence Board
-            </button>
-          </div>
-        </section>
-
-        <!-- Scene 3: Clue Board -->
-        <section id="scene-board" class="scene">
-          <div class="scene-bg board-gradient"></div>
-          <div class="scene-content">
-            <h2>Evidence Board</h2>
-            <p class="scene-intro">
-              Drag each piece of evidence to the suspect it belongs to. When the
-              board is complete, accuse the true thief of your heart.
-            </p>
-
-            <div class="board-layout">
-              <div class="evidence-column">
-                <h3>Evidence</h3>
-                <div id="evidence-pool" class="evidence-pool">
-                  <div
-                    class="evidence-card"
-                    draggable="true"
-                    data-id="shine"
-                    data-correct="stars"
-                  >
-                    Shine for you
-                  </div>
-                  <div
-                    class="evidence-card"
-                    draggable="true"
-                    data-id="swam"
-                    data-correct="ocean"
-                  >
-                    Swam across for you
-                  </div>
-                  <div
-                    class="evidence-card"
-                    draggable="true"
-                    data-id="bones"
-                    data-correct="bones"
-                  >
-                    Bones humming your name
-                  </div>
-                </div>
-              </div>
-
-              <div class="suspects-column">
-                <h3>Suspects</h3>
-                <div class="suspect-row">
-                  <div
-                    class="suspect-drop"
-                    data-suspect="stars"
-                    data-label="Stars in the sky"
-                  >
-                    <span class="suspect-name">Stars</span>
-                  </div>
-                  <div
-                    class="suspect-drop"
-                    data-suspect="ocean"
-                    data-label="The ocean tide"
-                  >
-                    <span class="suspect-name">Ocean</span>
-                  </div>
-                  <div
-                    class="suspect-drop"
-                    data-suspect="bones"
-                    data-label="Old bones & lyrics"
-                  >
-                    <span class="suspect-name">Bones</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div id="board-log" class="log-panel"></div>
-
-            <div id="accuse-section" class="accuse-section hidden">
-              <p>
-                The clues line up. Who truly stole the heart from this golden
-                beach?
-              </p>
-              <div class="accuse-buttons">
-                <button class="ghost-button accuse-btn" data-accuse="stars">
-                  Accuse Stars
-                </button>
-                <button class="ghost-button accuse-btn" data-accuse="ocean">
-                  Accuse Ocean
-                </button>
-                <button class="ghost-button accuse-btn" data-accuse="bones">
-                  Accuse Bones
-                </button>
-                <button class="primary-button accuse-btn" data-accuse="you">
-                  It was you all along
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Scene 4: Ending -->
-        <section id="scene-ending" class="scene">
-          <div class="scene-bg ending-gradient"></div>
-          <div class="scene-content ending-content">
-            <h2>The True Confession</h2>
-            <p class="ending-text-main">
-              “It was you all along… because somewhere between the stars, the
-              ocean, and every bone-deep lyric, I fell for you.”
-            </p>
-            <p class="ending-text-sub" id="ending-custom-message">
-              This is where you can write a short personal note just for her.
-              Edit the text in `index.html` to make it perfectly yours.
-            </p>
-
-            <div class="collage-frame">
-              <!-- Replace the image below with your own collage file (e.g. collage.jpg in the same folder) -->
-              <img
-                id="collage-image"
-                src="https://images.pexels.com/photos/2147487/pexels-photo-2147487.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="Your memories together"
-              />
-            </div>
-
-            <div class="ending-controls">
-              <button id="replay-button" class="secondary-button">
-                Replay the case
-              </button>
-            </div>
-          </div>
-        </section>
-      </main>
+        <div class="counter-item">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Minutes</span>
+        </div>
+        <div class="counter-item">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+      <p class="since">Officially together since <span>January 12, 2026</span></p>
+      <p class="met-online">First contact: <span>September 27, 2025</span></p>
     </div>
+    <div class="scroll-hint">
+      <span>Examine Evidence</span>
+      <div class="magnifier">🔍</div>
+    </div>
+  </section>
 
-    <!-- Audio (drop your own files in the folder and update src paths if you want) -->
-    <audio id="sfx-clue" src="" preload="auto"></audio>
-    <audio id="sfx-correct" src="" preload="auto"></audio>
-    <audio id="song-yellow" src="" preload="auto"></audio>
+  <section class="monthsary-banner">
+    <h2 class="banner-title">Happy 1st Monthsary!</h2>
+    <p class="banner-subtitle">One month down, forever to go 💙</p>
+  </section>
 
-    <div id="modal" class="modal hidden">
-      <div class="modal-backdrop"></div>
-      <div class="modal-dialog">
-        <p id="modal-text"></p>
-        <button id="modal-close" class="primary-button">Close</button>
+  <section class="section origin" id="origin">
+    <div class="container">
+      <h2 class="section-title">The Origin Story</h2>
+      <div class="case-file">
+        <div class="file-header">
+          <span class="file-label">EXHIBIT A</span>
+          <span class="file-date">Sept 27, 2025</span>
+        </div>
+        <div class="file-content">
+          <div class="redacted-bar"></div>
+          <p class="case-text">
+            It all started with a <strong>Reddit post</strong>. In the vast digital landscape of the internet, 
+            fate, or perhaps something more calculated, brought them together.
+          </p>
+          <p class="case-text">
+            <em>"I'm thankful she posted in that Reddit community."</em>
+          </p>
+          <p class="case-text highlight-text">
+            What began as pixels on a screen would eventually become something 
+            neither of them could have predicted...
+          </p>
+          <div class="evidence-tape">DIGITAL EVIDENCE SECURED</div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <script src="script.js"></script>
-  </body>
-  </html>
+  <section class="section first-date" id="first-date">
+    <div class="container">
+      <h2 class="section-title">The First Encounter</h2>
+      <div class="location-card">
+        <div class="map-pin">📍</div>
+        <div class="location-info">
+          <span class="location-label">First Date Location</span>
+          <h3 class="location-name">The Terminal to Baguio</h3>
+          <span class="location-date">January 12, 2026</span>
+        </div>
+      </div>
+      <div class="case-file">
+        <div class="file-header">
+          <span class="file-label">EXHIBIT B</span>
+          <span class="file-date">Jan 12, 2026</span>
+        </div>
+        <div class="file-content">
+          <p class="case-text">
+            After months of digital communication, the suspects finally met in person. 
+            Location: <strong>The Terminal.</strong>
+          </p>
+          <p class="case-text">
+            Destination: <strong>Baguio</strong>, the City of Pines, where the cool mountain air 
+            would witness the beginning of their story.
+          </p>
+          <p class="case-text highlight-text">
+            Evidence suggests an immediate connection. No alibis were needed. 
+            The chemistry was <em>undeniable</em>.
+          </p>
+          <div class="stamp">CASE CLOSED: IT'S LOVE</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section evidence" id="evidence">
+    <div class="container">
+      <h2 class="section-title">Evidence Board</h2>
+      <p class="section-subtitle">Documented moments between the suspects</p>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="photos/1.webp" alt="Evidence #1">
+        </div>
+        <div class="evidence-card">
+          <img src="photos/2.webp" alt="Evidence #2">
+        </div>
+        <div class="evidence-card">
+          <img src="photos/3.webp" alt="Evidence #3">
+        </div>
+        <div class="evidence-card">
+          <img src="photos/4.webp" alt="Evidence #4">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section profile" id="profile">
+    <div class="container">
+      <h2 class="section-title">Subject Profile: Mara</h2>
+      <p class="section-subtitle">Documented observations by the investigator</p>
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-avatar">👩‍💼</div>
+          <div class="profile-info">
+            <h3>Mara</h3>
+            <span class="profile-status">Person of Interest ❤️</span>
+          </div>
+        </div>
+        <div class="profile-traits">
+          <div class="trait">
+            <span class="trait-icon">🧠</span>
+            <div class="trait-content">
+              <h4>Intelligence Level</h4>
+              <p>She's incredibly smart and knows a lot about everything. Every conversation is a discovery.</p>
+            </div>
+          </div>
+          <div class="trait">
+            <span class="trait-icon">😤</span>
+            <div class="trait-content">
+              <h4>Even When Angry</h4>
+              <p>Somehow, even when she's mad, I still like her. Call it a bias, but I think it's cute.</p>
+            </div>
+          </div>
+          <div class="trait">
+            <span class="trait-icon">🔍</span>
+            <div class="trait-content">
+              <h4>Guilty Pleasure</h4>
+              <p>Loves crime documentaries and murder mysteries. Which is ironic, considering...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section timeline" id="timeline">
+    <div class="container">
+      <h2 class="section-title">Timeline of Events</h2>
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>💻</span>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">September 27, 2025</span>
+            <h3>First Contact</h3>
+            <p>A Reddit post. A reply. The beginning of everything.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>💬</span>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">The In-Between</span>
+            <h3>Digital Connection</h3>
+            <p>Messages exchanged. Calls made. Feelings developed.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>📍</span>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">January 12, 2026</span>
+            <h3>The Meeting</h3>
+            <p>The Terminal. Baguio. The first time eyes met in person.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>💕</span>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">January 12, 2026</span>
+            <h3>Official</h3>
+            <p>The day everything became real. The case was closed. The story began.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section letter" id="letter">
+    <div class="container">
+      <h2 class="section-title">A Confidential Letter</h2>
+      <div class="letter-card">
+        <div class="letter-paper">
+          <div class="letter-header">
+            <span class="letter-label">PRIVATE CORRESPONDENCE</span>
+          </div>
+          <p class="letter-greeting">To my Mara,</p>
+          <p class="letter-body">
+            One month with you, and I've collected enough evidence to know 
+            this is the real thing. Every moment, from that Reddit thread 
+            to our Baguio adventure, has been building a case I never want to close.
+          </p>
+          <p class="letter-body">
+            You're smart, you're fascinating, and yes, even when you're angry, 
+            I'm still completely yours. You're the plot twist I never saw coming, 
+            the mystery I want to solve every day.
+          </p>
+          <p class="letter-body">
+            Happy first monthsary, my favorite person of interest.
+          </p>
+          <p class="letter-signature">
+            Forever investigating you,<br>
+            <span class="signature">Justin</span>
+          </p>
+          <div class="letter-seal">💜</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section playlist" id="playlist">
+    <div class="container">
+      <h2 class="section-title">Our Playlist</h2>
+      <p class="section-subtitle">Songs that tell our story</p>
+      <div class="playlist-card">
+        <a href="https://www.youtube.com/watch?v=s5K1PtwJ9Wo&list=PLH9DpAPic4QakzVKcEQwUVYOZin-6v62S" target="_blank" rel="noopener" class="playlist-link">
+          <img src="photos/playlist.jpg" alt="Our Playlist" class="playlist-cover">
+        </a>
+        <div class="playlist-info">
+          <p class="playlist-desc">Every song here reminds me of you. Tap to play when you miss me.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">Case Status: <strong>ONGOING ❤️</strong></p>
+      <p class="footer-tagline">The investigation continues...</p>
+      <div class="footer-hearts">💙 💜 💙</div>
+      <p class="footer-credit">Created with love by Justin, for Mara</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
